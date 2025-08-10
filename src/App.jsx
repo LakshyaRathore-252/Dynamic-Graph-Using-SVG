@@ -11,7 +11,7 @@ const series = [
 
 export default function App() {
   return (
-    <div style={{ padding: 20 , display:"flex", justifyContent:"center", alignItems:"center", height:"80vh"}}>
+    <div style={{ padding: 0 , display:"flex", justifyContent:"center", alignItems:"center", height:"80vh"}}>
       <DynamicBarGraph series={series} />
     </div>
   );
