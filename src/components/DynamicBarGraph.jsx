@@ -18,7 +18,7 @@ export default function DynamicBarGraph({ series, width = 850, height = 370 }) {
   const maxValue = Math.max(...series.map((d) => d.value));
 
   // Dynamic bar width and gap based on series count
-  const BAR_WIDTH = Math.min(100, width / (series.length * 2))-10;
+  const BAR_WIDTH = Math.min(100, width / (series.length * 2)) - 30;
   const BAR_GAP = BAR_WIDTH * 0.4;
 
   function getBarHeight(value) {
@@ -53,7 +53,7 @@ export default function DynamicBarGraph({ series, width = 850, height = 370 }) {
     series.length * BAR_WIDTH + (series.length - 1) * BAR_GAP;
 
   // Line start & end aligned to bar edges with small margin
-  const lineStart = (width - barsTotalWidth) / 2 - 10 ;
+  const lineStart = (width - barsTotalWidth) / 2 - 10;
   const lineEnd = lineStart + barsTotalWidth;
 
 
@@ -99,15 +99,14 @@ export default function DynamicBarGraph({ series, width = 850, height = 370 }) {
     >
       {/* X Axis */}
       <line
-        x1={lineStart-50}
+        x1={lineStart - 55}
         y1={axisY}
-        x2={lineEnd-25}
+        x2={lineEnd - 5}
         y2={axisY}
         stroke="#444"
         strokeWidth={2}
         markerStart="url(#arrowStart)"
         markerEnd="url(#arrowEnd)"
-        style={{ filter: "drop-shadow(0px 2px 2px #888)" }}
       />
 
       {/* Bars */}
@@ -118,16 +117,7 @@ export default function DynamicBarGraph({ series, width = 850, height = 370 }) {
 
         return (
           <g key={i}>
-            {/* Shadow */}
-            {/* <rect
-              x={x + BAR_WIDTH * 0.18}
-              y={axisY + NODE_RADIUS - 8}
-              width={BAR_WIDTH - BAR_WIDTH * 0.36}
-              height={16}
-              rx={6}
-              fill="#333"
-              opacity={0.1}
-            /> */}
+
             {/* Bar */}
             <rect
               x={x}
@@ -165,7 +155,7 @@ export default function DynamicBarGraph({ series, width = 850, height = 370 }) {
             <circle
               cx={x + BAR_WIDTH / 2}
               cy={axisY}
-              r={NODE_RADIUS}
+              r={NODE_RADIUS-2}
               fill="#333"
             />
             {/* Label */}
@@ -182,7 +172,18 @@ export default function DynamicBarGraph({ series, width = 850, height = 370 }) {
         );
       })}
 
-    
+      {/* Arrow markers */}
+      <defs>
+
+        <marker id="arrowStart" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <polygon points="6,0 0,3 6,6" fill="#333" />
+        </marker>
+
+        <marker id="arrowEnd" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+          <polygon points="0,0 6,3 0,6" fill="#333" />
+        </marker>
+
+      </defs>
 
       {/* Tooltip */}
       {renderTooltip()}
